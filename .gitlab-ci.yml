@@ -1,0 +1,32 @@
+image: node:20-alpine
+
+stages:
+  - quality
+  - package
+
+cache:
+  paths:
+    - .npm/
+
+syntax_check:
+  stage: quality
+  script:
+    - node --check src/server.js
+    - node --check public/js/app.js
+    - node --check public/js/page.js
+    - test -f public/index.html
+    - test -f public/catalogue.html
+    - test -f public/product.html
+    - test -f public/panier.html
+    - test -f database/init.sql
+    - test -f public/css/styles.css
+
+static_package:
+  stage: package
+  image: docker:24
+  services:
+    - docker:24-dind
+  script:
+    - docker build -t collector-shop-static:$CI_COMMIT_SHORT_SHA .
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "develop"'

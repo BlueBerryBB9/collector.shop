@@ -1,0 +1,28 @@
+services:
+  web:
+    build: .
+    ports:
+      - "4173:4173"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: collector
+      DB_PASSWORD: collector
+      DB_NAME: collector_shop
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: collector
+      POSTGRES_PASSWORD: collector
+      POSTGRES_DB: collector_shop
+    ports:
+      - "5432:5432"
+    volumes:
+      - collector_static_db:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+
+volumes:
+  collector_static_db:

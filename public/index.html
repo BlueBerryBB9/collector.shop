@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Une vitrine simplifiee pour les objets de collection."
+    />
+    <title>Collector.shop | Trouvailles rares</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <!-- En-tete : identite du site, navigation et acces au panier. -->
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Collector.shop accueil">
+        <span class="brand-mark">C/</span>
+        <span>collector<span class="brand-dot">.</span>shop</span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="active" href="index.html">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="about.html">Le concept</a>
+      </nav>
+      <button
+        class="cart-button"
+        id="cart-button"
+        type="button"
+        aria-label="Ouvrir le panier"
+      >
+        Panier <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <!-- Introduction visuelle de la selection en cours. -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Selection 04 / 2026</p>
+          <h1 id="hero-title">
+            Les objets qui<br /><em>racontent</em> quelque chose.
+          </h1>
+          <p class="hero-text">
+            Une collection courte de pieces choisies pour les passionnes, les
+            curieux et les beaux bureaux.
+          </p>
+          <a class="primary-button" href="catalogue.html"
+            >Explorer la selection <span aria-hidden="true">&#8595;</span></a
+          >
+        </div>
+        <div
+          class="hero-art"
+          aria-label="Illustration d'un appareil photo vintage"
+        >
+          <div class="sun"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="camera-shape">
+            <span class="camera-flash"></span>
+            <span class="camera-lens"><i></i></span>
+            <span class="camera-button"></span>
+          </div>
+          <span class="art-note">Piece<br />unique</span>
+        </div>
+      </section>
+
+      <!-- Catalogue filtre cote client avec les donnees de app.js. -->
+      <section
+        class="catalogue-section"
+        id="catalogue"
+        aria-labelledby="catalogue-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Le catalogue</p>
+            <h2 id="catalogue-title">Trouvailles du moment</h2>
+          </div>
+          <p class="catalogue-note">Objets verifies, histoires authentiques.</p>
+        </div>
+        <div class="catalogue-toolbar">
+          <label class="search-box">
+            <span aria-hidden="true">&#9906;</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Rechercher un objet..."
+            />
+          </label>
+          <div class="filters" id="filters" aria-label="Filtrer par categorie">
+            <button class="filter active" type="button" data-category="all">
+              Tout
+            </button>
+            <button class="filter" type="button" data-category="tech">
+              Tech retro
+            </button>
+            <button class="filter" type="button" data-category="pop">
+              Pop culture
+            </button>
+            <button class="filter" type="button" data-category="design">
+              Design
+            </button>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>
+          Aucune trouvaille ne correspond a votre recherche.
+        </p>
+      </section>
+
+      <!-- Explication courte du perimetre de la reproduction. -->
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <p class="eyebrow">Notre approche</p>
+        <h2 id="about-title">
+          Petit catalogue.<br /><em>Grande curiosite.</em>
+        </h2>
+        <p>
+          Collector.shop met en avant des objets qui meritent une seconde
+          histoire. Cette version simplifiee fonctionne sans compte ni serveur :
+          les donnees sont locales et le panier reste dans votre navigateur.
+        </p>
+      </section>
+    </main>
+
+    <!-- Panneau lateral du panier, ouvert par le bouton de l'en-tete. -->
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      aria-labelledby="cart-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Votre selection</p>
+          <h2 id="cart-title">Panier</h2>
+        </div>
+        <button
+          class="icon-button"
+          id="close-cart"
+          type="button"
+          aria-label="Fermer le panier"
+        >
+          &#10005;
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total</span><strong id="cart-total">0,00 EUR</strong>
+        </div>
+        <button
+          class="primary-button full-width"
+          id="checkout-button"
+          type="button"
+        >
+          Simuler la commande
+        </button>
+        <p class="drawer-hint">Aucun paiement reel ne sera effectue.</p>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="site-footer">
+      <span>collector.shop / edition statique</span
+      ><span>Fait pour les curieux</span>
+    </footer>
+  </body>
+</html>

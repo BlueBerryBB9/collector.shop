@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connexion | Collector.shop</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/page.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">C/</span
+        ><span>collector<span class="brand-dot">.</span>shop</span></a
+      >
+      <nav class="main-nav">
+        <a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a
+        ><a href="about.html">Le concept</a>
+      </nav>
+      <a class="cart-button" href="panier.html"
+        >Panier <span class="cart-count" id="cart-count">0</span></a
+      >
+    </header>
+    <main class="auth-page page-main">
+      <p class="eyebrow">Espace membre</p>
+      <h1>Connexion</h1>
+      <form
+        class="auth-form"
+        onsubmit="
+          event.preventDefault();
+          document.querySelector('#login-message').textContent =
+            'Connexion simulee pour la demo.';
+        "
+      >
+        <label
+          >Email<input
+            type="email"
+            value="demo@collector.shop"
+            required /></label
+        ><label
+          >Mot de passe<input type="password" value="demo" required /></label
+        ><button class="primary-button" type="submit">Se connecter</button>
+        <p id="login-message"></p>
+      </form>
+    </main>
+  </body>
+</html>

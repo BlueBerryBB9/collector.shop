@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panier | Collector.shop</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/page.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">C/</span
+        ><span>collector<span class="brand-dot">.</span>shop</span></a
+      >
+      <nav class="main-nav">
+        <a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a
+        ><a href="about.html">Le concept</a>
+      </nav>
+      <a class="cart-button" href="panier.html"
+        >Panier <span class="cart-count" id="cart-count">0</span></a
+      >
+    </header>
+    <main class="cart-page page-main">
+      <p class="eyebrow">Votre selection</p>
+      <h1>Panier</h1>
+      <div id="cart-page-items"></div>
+      <div class="cart-page-total">
+        Total <strong id="cart-page-total">0,00 EUR</strong>
+      </div>
+      <button
+        class="primary-button"
+        type="button"
+        onclick="
+          localStorage.removeItem('collector-cart');
+          location.reload();
+        "
+      >
+        Vider le panier
+      </button>
+    </main>
+    <footer class="site-footer">
+      <span>collector.shop / edition statique</span
+      ><span>Commande simulee</span>
+    </footer>
+  </body>
+</html>

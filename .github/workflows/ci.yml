@@ -1,0 +1,31 @@
+name: CI - Collector.shop static
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+      - name: Installation de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verification JavaScript
+        run: node --check src/server.js && node --check public/js/app.js && node --check public/js/page.js
+      - name: Verification des fichiers statiques
+        run: test -f public/index.html && test -f public/catalogue.html && test -f public/product.html && test -f public/panier.html && test -f database/init.sql && test -f public/css/styles.css
+
+  docker-build:
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+      - name: Build de l'image Docker
+        run: docker build -t collector-shop-static:${{ github.sha }} .
