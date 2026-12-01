@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "preview": "node src/server.js",
-    "check": "node --check src/server.js && node --check public/js/app.js && node --check public/js/page.js"
+    "check": "node --check src/server.js && node --check public/js/shared.js && node --check public/js/app.js && node --check public/js/page.js"
   },
   "engines": {
     "node": ">=20"
